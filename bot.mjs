@@ -114,7 +114,7 @@ async function place(symbol, side, qty) {
   state.seq += 1;
   const cid = `mf1.${COMMIT8}.${state.seq}`;
   const body = { client_order_id: cid, symbol, asset_class: "crypto", side,
-    qty: String(Math.abs(qty).toPrecision(6)), type: "market", time_in_force: "gtc" };
+    qty: String(Math.floor(Math.abs(qty) * 100) / 100), type: "market", time_in_force: "gtc" };
   state.intents[cid] = { symbol, side, qty: body.qty, at: Date.now() };
   save();
   if (DRY) { log("DRY order", cid, symbol, side, body.qty); return { dry: true }; }
